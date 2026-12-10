@@ -1,0 +1,1 @@
+Full curated dataset; 301 test images (276 consecutive within-video pairs); Tesla T4; PyTorch 2.6.0+cu124; CUDA 12.4; Ultralytics 8.3.181; epochs=50, imgsz=640, batch=8, seed=42, gap=8

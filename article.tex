@@ -1,0 +1,200 @@
+% !TEX program = xelatex
+\documentclass{misisarticle}
+
+\addto\captionsrussian{\renewcommand{\refname}{Литература}}
+
+\grnti{28.23.15}
+\asjc{1707}
+\oecd{1020}
+
+\title{Выявление дефектов упаковки по видеокадрам: сравнение детекторов и методов постобработки}
+\misisauthor{Нгуен Куок Во}{Национальный исследовательский технологический университет «МИСИС»}{Москва, Россия}{m2621626@edu.misis.ru}
+
+\abstract{Исследовано влияние покадровой и временной постобработки на обнаружение изделий с дефектной и неповреждённой упаковкой. На собственном наборе из девяти видеозаписей сравниваются детекторы YOLOv8s, YOLO11s и RT-DETR-L. После выборочной проверки автоматической разметки осталось 2148 кадров и 2360 рамок. Для тестирования выделены 301 кадр из заключительных отрезков тех же видеозаписей. Одиночный вывод с подавлением немаксимумов сопоставлен с аугментацией при выводе и взвешенным объединением рамок, а также с причинным экспоненциальным сглаживанием. Наилучшее mAP при IoU от 0,50 до 0,95 получено для YOLO11s с объединением предсказаний: 0,782 при 20,13 кадра/с. Наиболее быстрым оказался одиночный вывод YOLOv8s: 107,75 кадра/с. Сглаживание повышало mAP@0,5 в шести из семи сравнений, но ни разу не улучшило mAP@0,5:0,95. Результаты отражают качество на знакомых видеосценах и не характеризуют перенос на новые условия.}
+\keywords{визуальный контроль, дефект упаковки, детекция объектов, YOLO, RT-DETR, WBF, временное сглаживание.}
+
+\begin{document}
+\maketitle
+
+\noindent УДК 004.93\par\smallskip
+
+\begin{english}
+\noindent\textbf{Packaging defect detection in video frames: detector and post-processing comparison}\par
+\noindent\textbf{Abstract.} This study compares YOLOv8s, YOLO11s and RT-DETR-L for detecting products with intact or defective packaging in nine self-recorded videos. After targeted review of automatic annotations, 2,148 frames and 2,360 boxes remained. The test set contains 301 frames from later segments of the same videos. Single-view non-maximum suppression (NMS) is compared with test-time augmentation and weighted boxes fusion (TTA + WBF), with and without causal exponential smoothing. YOLO11s with TTA + WBF reached the highest mAP@0.5:0.95 (0.782) at 20.13 frames/s; YOLOv8s with NMS was fastest (107.75 frames/s). Smoothing raised mAP@0.5 in six of seven comparisons but lowered mAP@0.5:0.95 in all seven.
+
+\noindent\textbf{Keywords:} visual inspection, packaging defect, object detection, YOLO, RT-DETR, weighted boxes fusion, temporal smoothing.
+\end{english}
+
+\section{Введение и обзор}
+При визуальном контроле упаковки необходимо одновременно определить положение изделия и его состояние. В отличие от поиска аномалий, рассматриваемого, например, в MVTec AD~\cite{mvtec}, здесь задача сформулирована как детекция с учителем: одна рамка на изделие и один из классов normal или defect. Цель работы~--- измерить для одинаковых тестовых кадров компромисс между точностью локализации, полнотой и скоростью.
+
+Семейство YOLO~\cite{yolo} предсказывает рамки и классы за один проход; в работе использованы версии YOLOv8s и YOLO11s~\cite{yolov8,yolo11}. DETR формулирует детекцию как предсказание множества объектов~\cite{detr}, а RT-DETR адаптирует эту схему к быстрому выводу~\cite{rtdetr}. Сравнение на одних кадрах отделяет измеренный эффект постобработки от различий между детекторами.
+
+\section{Материалы и методы}
+\subsection{Данные и разбиение}
+Девять видеозаписей изделий пяти типов сняты на смартфон. Из записей извлекали каждый пятый кадр; после фильтрации смазанных и близких кадров получено 2149 изображений 1280 $\times$ 720. Автоматическая разметка YOLO содержала 2362 рамки. Прямоугольник описывал видимую область всего изделия, а не границы повреждения. В восьми роликах был один класс на ролик, в IMG\_5489~--- два изделия разных классов.
+
+Код, разметка и результаты экспериментов доступны в репозитории \url{https://github.com/Quocvo17/cv-defect-paper}
+
+Для каждого видео кадры отсортированы по исходному индексу и разбиты на неперемешанные временные отрезки: около 70~\% доступных кадров на обучение, 15~\% на валидацию, остаток на тест. Между соседними отрезками исключено по восемь сохранённых кадров. Пограничные интервалы в обучении и оценке не участвовали. Итоговые размеры частей выборки приведены в табл.~\ref{tab:split}.
+
+\begin{table}[htbp]
+\centering
+\caption{Число кадров и рамок после проверки разметки}
+\label{tab:split}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Часть выборки & Кадры & Рамки normal & Рамки defect \\
+\midrule
+Обучение & 1403 & 786 & 754 \\
+Валидация & 300 & 168 & 161 \\
+Тест & 301 & 169 & 162 \\
+Буферы & 144 & 80 & 80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Обучение детекторов}
+Предобученные YOLOv8s, YOLO11s и RT-DETR-L дообучались по 50 эпох с размером входа 640, пакетом 8 и оптимизатором AdamW (начальный шаг 0,001, регуляризация 0,0005, seed 42, FP32). Сравнивались лучшие по валидации контрольные точки, без выбора параметров на тесте. На рис.~\ref{fig:validation} приведены кривые качества на валидации.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation-map.png}
+\caption{Динамика mAP@0,5:0,95 на валидации в течение обучения.}
+\label{fig:validation}
+\end{figure}
+
+\subsection{Методы постобработки}
+Базовый режим использует одно представление кадра. NMS оставляет наиболее уверенную рамку и подавляет перекрывающиеся рамки того же класса при IoU выше 0,70~\cite{nms}. Для RT-DETR-L NMS применяется явно в рамках данного протокола; это не обязательная часть архитектуры.
+
+При TTA~\cite{tta} выполняются четыре прохода: исходные виды 640 и 480 пикселей, отражённые по горизонтали виды 640 и 800 пикселей. После обратного преобразования координат результаты каждого прохода с NMS передаются в WBF~\cite{wbf}. Рамки одного класса объединяются при IoU выше 0,55; координаты кластера вычисляются по формуле
+\begin{equation}
+  b_{\mathrm{WBF}} = \frac{\sum_i s_i b_i}{\sum_i s_i},
+\end{equation}
+где $b_i$~--- рамка, $s_i$~--- её оценка уверенности.
+
+Причинное сглаживание сопоставляет детекции того же класса с предыдущим кадром. Соответствия однозначно выбираются в порядке убывания IoU (порог 0,50). Для координат и уверенности используется правило
+\begin{equation}
+  \tilde z_t = 0{,}70 z_t + 0{,}30 \tilde z_{t-1}.
+\end{equation}
+Несопоставленные детекции не меняются. При пропуске индекса или смене видео история сбрасывается. Правило не создаёт новых детекций и не использует будущие кадры.
+
+\section{Эксперименты и покадровая оценка}
+Для тестовой части (301 кадр, 331 рамка) AP рассчитана по протоколу COCO~\cite{coco}: при IoU = 0,50 и при усреднении по порогам 0,50--0,95 с шагом 0,05. Precision (P) и Recall (R) усреднены по классам при IoU 0,50 и уверенности не ниже 0,25. Порог отбора кандидатов для AP~--- 0,001 до объединения. Все измерения сделаны на Tesla T4 с пакетом из одного кадра после прогрева; время включает предобработку, синхронизированный вывод и постобработку, но не JPEG-декодирование, отрисовку и вычисление метрик. FPS~--- величина, обратная средней задержке.
+
+\begin{table}[htbp]
+\centering
+\caption{Одиночный вывод с NMS}
+\label{tab:nms}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Модель & AP$_{50}$ & AP$_{50:95}$ & $P$ & $R$ & мс/кадр & кадр/с \\
+\midrule
+YOLOv8s & 0,713 & 0,669 & 0,742 & 0,769 & 9,28 & 107,75 \\
+YOLO11s & 0,665 & 0,638 & 0,675 & 0,717 & 11,28 & 88,64 \\
+RT-DETR-L & 0,464 & 0,440 & 0,637 & 0,646 & 49,83 & 20,07 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{TTA + WBF без временного сглаживания}
+\label{tab:tta}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Модель & AP$_{50}$ & AP$_{50:95}$ & $P$ & $R$ & мс/кадр & кадр/с \\
+\midrule
+YOLOv8s & 0,762 & 0,721 & 0,730 & 0,802 & 42,07 & 23,77 \\
+YOLO11s & 0,821 & 0,782 & 0,705 & 0,886 & 49,67 & 20,13 \\
+RT-DETR-L & 0,505 & 0,454 & 0,619 & 0,609 & 223,56 & 4,47 \\
+Ансамбль & 0,792 & 0,743 & 0,688 & 0,798 & 321,09 & 3,11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+В табл.~\ref{tab:nms} и~\ref{tab:tta} AP$_{50}$ и AP$_{50:95}$ обозначают mAP@0,5 и mAP@0,5:0,95 соответственно.
+
+YOLOv8s с NMS показал наименьшую задержку~--- 9,28 мс/кадр. TTA + WBF повысило mAP@0,5:0,95 у всех трёх моделей: на 5,14 п. п. у YOLOv8s, на 14,49 п. п. у YOLO11s и на 1,47 п. п. у RT-DETR-L. При этом полнота RT-DETR-L при фиксированном рабочем пороге снизилась с 0,646 до 0,609: рост AP по всему диапазону уверенностей не гарантирует прироста полноты в одной точке.
+
+Лучший результат по mAP@0,5:0,95 получен у YOLO11s с TTA + WBF: 0,782 против 0,638 в базовом режиме. Задержка при этом выросла с 11,28 до 49,67 мс/кадр. Ансамбль трёх моделей уступил ему по качеству локализации и требовал 321,09 мс/кадр. Таким образом, на этих данных дополнительные модели не окупили вычислительные затраты.
+
+Полное обучение на одной Tesla T4 заняло 1,028 ч для YOLOv8s, 1,078 ч для YOLO11s и 3,100 ч для RT-DETR-L. Использовались PyTorch 2.6.0 (CUDA 12.4) и Ultralytics 8.3.181.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{results/quality_latency.png}
+\caption{Качество локализации и задержка на тестовой выборке.}
+\label{fig:quality-latency}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results/examples/RT-DETR-L-TTA-WBF.jpg}
+\caption{RT-DETR-L, TTA + WBF: слева без сглаживания, справа с ним. Рамки покрывают оба изделия, но классы переставлены относительно разметки.}
+\label{fig:ema-example}
+\end{figure*}
+
+\section{Временное сглаживание}
+Из 301 тестового кадра у 276 был непосредственно предшествующий тестовый кадр того же видео. В табл.~\ref{tab:ema} приведено изменение метрик относительно той же конфигурации без сглаживания. Изменения mAP и R даны в процентных пунктах; положительное $\Delta t$ означает рост задержки.
+
+\begin{table}[htbp]
+\centering
+\caption{Эффект временного сглаживания на тестовых кадрах}
+\label{tab:ema}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Модель & Режим & $\Delta$AP$_{50}$ & $\Delta$AP$_{50:95}$ & $\Delta R$ & $\Delta t$, мс \\
+\midrule
+YOLOv8s & NMS & $+$0,28 & $-$1,94 & $+$0,00 & $+$0,09 \\
+YOLOv8s & TTA + WBF & $-$0,28 & $-$3,20 & $+$0,91 & $+$0,13 \\
+YOLO11s & NMS & $+$0,29 & $-$1,67 & $+$0,00 & $+$0,09 \\
+YOLO11s & TTA + WBF & $+$0,15 & $-$2,96 & $+$0,31 & $+$0,10 \\
+RT-DETR-L & NMS & $+$1,69 & $-$0,23 & $+$0,60 & $+$0,96 \\
+RT-DETR-L & TTA + WBF & $+$1,98 & $-$0,09 & $+$1,80 & $+$0,99 \\
+Ансамбль & TTA + WBF & $+$1,46 & $-$1,76 & $+$0,30 & $+$1,01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+mAP@0,5 повысилось в шести из семи сравнений, но mAP@0,5:0,95 снизилось во всех. Например, у YOLO11s с TTA + WBF полнота выросла на 0,31 п. п., а mAP@0,5:0,95 снизилось на 2,96 п. п. Сдвиг рамки к прежнему положению изделия при движении~--- возможное объяснение снижения на строгих порогах IoU; этот механизм отдельно не измерялся.
+
+На рис.~\ref{fig:ema-example} показан пример вывода RT-DETR-L. Сглаживание не меняет предсказанные классы и в данном примере не исправляет ошибку классификации.
+
+\section{Ограничения}
+Тест включает поздние фрагменты тех же роликов, а не новые съёмки. Буферы снижают риск попадания соседних кадров в разные части, но изделие, фон и условия съёмки могут совпадать. Поэтому утверждать переносимость на другие изделия или производственную линию нельзя.
+
+Из автоматически размеченных кадров визуально проверены только 277 отмеченных: в 51 исправлены рамки, 225 оставлены без изменений, один исключён из-за неоднозначного перекрытия изделий. Метрики показывают согласие с частично проверенной авторазметкой, а не с независимым ручным эталоном. Кроме того, операция обратного прохода \texttt{grid\_sampler} в RT-DETR-L недетерминирована на CUDA даже при заданном seed.
+
+\section{Заключение}
+На собственном видеонаборе сравнение показало два практически разных режима: быстрый YOLOv8s с NMS (107,75 кадра/с) и более точный YOLO11s с TTA + WBF (mAP@0,5:0,95 = 0,782). Сглаживание в проверенной конфигурации не оправдано, если приоритетом служит точная локализация. Измеренные FPS характеризуют обработку уже декодированного кадра, а не производительность всего тракта.
+
+Следующий шаг~--- собрать независимые видеосъёмки с другими экземплярами изделий, разделить их по роликам, полностью перепроверить тестовые рамки вручную и повторить обучение с несколькими seed. Для применения на видеопотоке также следует измерить устойчивость классов и задержку всего тракта на целевом устройстве; эти показатели в данной работе не оценивались.
+
+\begin{thebibliography}{10}
+\bibitem{mvtec} Bergmann P., Fauser M., Sattlegger D., Steger C. MVTec AD~--- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection // Proc. IEEE/CVF Conf. on Computer Vision and Pattern Recognition (CVPR). 2019. P. 9592--9600.
+
+\bibitem{yolo} Redmon J., Divvala S., Girshick R., Farhadi A. You Only Look Once: Unified, Real-Time Object Detection // Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR). 2016. P. 779--788.
+
+\bibitem{yolov8} Ultralytics. Ultralytics YOLOv8 [Электронный ресурс]. URL: \url{https://docs.ultralytics.com/models/yolov8/} (дата обращения: 09.11.2026).
+
+\bibitem{yolo11} Ultralytics. Ultralytics YOLO11 [Электронный ресурс]. URL: \url{https://docs.ultralytics.com/models/yolo11/} (дата обращения: 09.11.2026).
+
+\bibitem{detr} Carion N., Massa F., Synnaeve G. et al. End-to-End Object Detection with Transformers // Computer Vision~--- ECCV 2020. Cham : Springer, 2020. P. 213--229. DOI: \nolinkurl{10.1007/978-3-030-58452-8_13}.
+
+\bibitem{rtdetr} Zhao Y., Lv W., Xu S. et al. DETRs Beat YOLOs on Real-time Object Detection // Proc. IEEE/CVF Conf. on Computer Vision and Pattern Recognition (CVPR). 2024. P. 16965--16974.
+
+\bibitem{nms} Bodla N., Singh B., Chellappa R., Davis L. S. Soft-NMS~--- Improving Object Detection with One Line of Code // Proc. IEEE Int. Conf. on Computer Vision (ICCV). 2017. P. 5561--5569.
+
+\bibitem{tta} Shanmugam D., Blalock D., Balakrishnan G., Guttag J. Better Aggregation in Test-Time Augmentation // Proc. IEEE/CVF Int. Conf. on Computer Vision (ICCV). 2021. P. 1214--1223.
+
+\bibitem{wbf} Solovyev R., Wang W., Gabruseva T. Weighted boxes fusion: Ensembling boxes from different object detection models // Image and Vision Computing. 2021. Vol. 107. Art. 104117. DOI: \nolinkurl{10.1016/j.imavis.2021.104117}.
+
+\bibitem{coco} Lin T.-Y., Maire M., Belongie S. et al. Microsoft COCO: Common Objects in Context // Computer Vision~--- ECCV 2014. Cham : Springer, 2014. P. 740--755. DOI: \nolinkurl{10.1007/978-3-319-10602-1_48}.
+\end{thebibliography}
+
+\end{document}

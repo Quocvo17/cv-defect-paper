@@ -1,0 +1,53 @@
+filename,decision,boxes_360x202,reason
+IMG_5483_0119.jpg,fixed,0 108 0 221 151,Exclude floor below carton
+IMG_5483_0120.jpg,fixed,0 111 0 222 150,Exclude floor below carton
+IMG_5483_0121.jpg,fixed,0 113 0 222 152,Exclude floor below carton
+IMG_5483_0130.jpg,fixed,0 124 24 242 174,Restore right corner and exclude floor
+IMG_5483_0131.jpg,fixed,0 127 24 247 175,Restore right corner and exclude floor
+IMG_5483_0132.jpg,fixed,0 128 25 246 176,Restore right corner and exclude floor
+IMG_5483_0133.jpg,fixed,0 130 26 247 179,Restore right corner and exclude floor
+IMG_5483_0134.jpg,fixed,0 131 25 248 180,Restore right corner and exclude floor
+IMG_5483_0135.jpg,fixed,0 131 25 249 178,Restore right corner and exclude floor
+IMG_5483_0136.jpg,fixed,0 136 20 254 176,Restore right corner and exclude floor
+IMG_5483_0138.jpg,fixed,0 154 26 272 184,Restore right corner and exclude floor
+IMG_5483_0139.jpg,fixed,0 155 25 275 184,Restore right corner and exclude floor
+IMG_5483_0146.jpg,fixed,0 127 0 253 179,Exclude carton shadow
+IMG_5483_0147.jpg,fixed,0 121 0 250 182,Exclude carton shadow
+IMG_5483_0148.jpg,fixed,0 109 0 239 183,Exclude carton shadow
+IMG_5483_0149.jpg,fixed,0 104 0 237 185,Exclude carton shadow
+IMG_5483_0150.jpg,fixed,0 102 0 236 184,Exclude carton shadow
+IMG_5483_0152.jpg,fixed,0 100 0 236 192,Exclude carton shadow
+IMG_5483_0153.jpg,fixed,0 99 0 234 194,Exclude carton shadow
+IMG_5483_0154.jpg,fixed,0 98 0 236 198,Exclude carton shadow
+IMG_5484_0139.jpg,fixed,1 145 20 254 185,Exclude floor above and below carton
+IMG_5484_0179.jpg,fixed,1 112 12 223 194,Exclude carton shadow
+IMG_5484_0180.jpg,fixed,1 112 12 223 193,Exclude carton shadow
+IMG_5484_0185.jpg,fixed,1 107 12 218 182,Exclude floor above and below carton
+IMG_5484_0192.jpg,fixed,1 101 10 215 177,Exclude floor above and below carton
+IMG_5484_0199.jpg,fixed,1 99 6 214 174,Exclude floor above and below carton
+IMG_5484_0201.jpg,fixed,1 100 5 216 169,Exclude carton shadow
+IMG_5484_0203.jpg,fixed,1 101 7 214 166,Exclude floor above and below carton
+IMG_5484_0204.jpg,fixed,1 101 8 215 166,Exclude floor above and below carton
+IMG_5484_0209.jpg,fixed,1 101 8 214 169,Exclude floor above and below carton
+IMG_5484_0214.jpg,fixed,1 100 4 215 170,Exclude carton shadow
+IMG_5484_0243.jpg,fixed,1 159 37 224 133,Exclude floor above and beside carton
+IMG_5484_0247.jpg,fixed,1 174 12 236 122,Exclude floor above and beside carton
+IMG_5484_0248.jpg,fixed,1 176 11 237 123,Exclude floor above carton
+IMG_5485_0145.jpg,fixed,0 172 3 234 183,Restore missing bottle cap and exclude floor
+IMG_5487_0250.jpg,fixed,0 189 0 249 143,Restore base of bottle
+IMG_5487_0251.jpg,fixed,0 182 0 244 142,Restore base of bottle
+IMG_5487_0252.jpg,fixed,0 173 0 240 150,Restore base of bottle
+IMG_5487_0253.jpg,fixed,0 165 0 234 153,Restore base of bottle
+IMG_5487_0254.jpg,fixed,0 158 1 228 154,Restore base of bottle
+IMG_5488_0133.jpg,fixed,1 159 0 245 172,Restore protruding side of bottle
+IMG_5488_0134.jpg,fixed,1 158 0 245 178,Restore protruding side of bottle
+IMG_5488_0135.jpg,fixed,1 153 0 240 188,Restore protruding side of bottle
+IMG_5488_0137.jpg,fixed,1 156 0 255 187,Restore protruding side of bottle
+IMG_5489_0092.jpg,fixed,0 150 39 226 119;1 167 0 231 39,Restore rear cup lid and separate adjacent cups
+IMG_5489_0093.jpg,fixed,0 144 28 225 119;1 162 0 227 30,Restore foreground cup base and left lid corner
+IMG_5489_0096.jpg,dropped,,Rear lid cropped out and heavy overlap with foreground lid makes rear box ambiguous
+IMG_5489_0196.jpg,fixed,0 163 0 236 51;1 137 49 233 152,Restore lids and tighten around foreground cup
+IMG_5489_0197.jpg,fixed,0 155 0 232 52;1 126 45 225 154,Restore lids and tighten around foreground cup
+IMG_5489_0202.jpg,fixed,0 155 0 230 73;1 117 44 216 141,Restore foreground cup lid
+IMG_5490_0061.jpg,fixed,0 86 0 193 107,Restore missing cup base
+IMG_5490_0062.jpg,fixed,0 94 0 198 107,Restore missing cup base

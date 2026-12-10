@@ -1,0 +1,278 @@
+filename,decision,flags,reason,original_yolo,final_yolo
+IMG_5483_0001.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49531250 0.31944444 0.30312500 0.63888889,0 0.49531250 0.31944444 0.30312500 0.63888889
+IMG_5483_0002.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48671875 0.31527778 0.30468750 0.63055556,0 0.48671875 0.31527778 0.30468750 0.63055556
+IMG_5483_0003.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48046875 0.33194444 0.30468750 0.66388889,0 0.48046875 0.33194444 0.30468750 0.66388889
+IMG_5483_0031.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.52656250 0.39583333 0.29687500 0.79166667,0 0.52656250 0.39583333 0.29687500 0.79166667
+IMG_5483_0035.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.53046875 0.40138889 0.28281250 0.80277778,0 0.53046875 0.40138889 0.28281250 0.80277778
+IMG_5483_0110.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.60625000 0.35972222 0.34062500 0.71944444,0 0.60625000 0.35972222 0.34062500 0.71944444
+IMG_5483_0111.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.58593750 0.36111111 0.33125000 0.72222222,0 0.58593750 0.36111111 0.33125000 0.72222222
+IMG_5483_0119.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor below carton,0 0.45625000 0.42916667 0.31562500 0.85833333,0 0.4569444 0.3737624 0.3138889 0.7475248
+IMG_5483_0120.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor below carton,0 0.46484375 0.42361111 0.31406250 0.84722222,0 0.4625000 0.3712871 0.3083333 0.7425743
+IMG_5483_0121.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor below carton,0 0.46562500 0.43055556 0.31250000 0.86111111,0 0.4652778 0.3762376 0.3027778 0.7524752
+IMG_5483_0130.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.50390625 0.55000000 0.30781250 0.90000000,0 0.5083333 0.4900990 0.3277778 0.7425743
+IMG_5483_0131.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.50234375 0.54722222 0.30468750 0.90555556,0 0.5194444 0.4925743 0.3333333 0.7475248
+IMG_5483_0132.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.50468750 0.53333333 0.30312500 0.93333333,0 0.5194444 0.4975248 0.3277778 0.7475248
+IMG_5483_0133.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.51015625 0.56250000 0.30156250 0.87500000,0 0.5236111 0.5074257 0.3250000 0.7574257
+IMG_5483_0134.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.51171875 0.55555556 0.29843750 0.88888889,0 0.5263889 0.5074257 0.3250000 0.7673267
+IMG_5483_0135.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.50703125 0.55555556 0.29218750 0.88888889,0 0.5277778 0.5024752 0.3277778 0.7574257
+IMG_5483_0136.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.52656250 0.54583333 0.30000000 0.90833333,0 0.5416667 0.4851485 0.3277778 0.7722772
+IMG_5483_0138.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.56796875 0.55555556 0.28593750 0.88888889,0 0.5916667 0.5198020 0.3277778 0.7821782
+IMG_5483_0139.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore right corner and exclude floor,0 0.57343750 0.54027778 0.28750000 0.91944444,0 0.5972222 0.5173267 0.3333333 0.7871287
+IMG_5483_0145.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.53750000 0.48333333 0.35312500 0.96666667,0 0.53750000 0.48333333 0.35312500 0.96666667
+IMG_5483_0146.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.53046875 0.48333333 0.35468750 0.96666667,0 0.5277778 0.4430693 0.3500000 0.8861386
+IMG_5483_0147.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.51796875 0.48333333 0.36406250 0.96666667,0 0.5152778 0.4504950 0.3583333 0.9009901
+IMG_5483_0148.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.49375000 0.48194444 0.36875000 0.96388889,0 0.4833333 0.4529703 0.3611111 0.9059406
+IMG_5483_0149.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.47656250 0.48055556 0.37500000 0.96111111,0 0.4736111 0.4579208 0.3694444 0.9158416
+IMG_5483_0150.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.47187500 0.49583333 0.37812500 0.99166667,0 0.4694444 0.4554455 0.3722222 0.9108911
+IMG_5483_0152.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.47031250 0.50000000 0.38125000 1.00000000,0 0.4666667 0.4752475 0.3777778 0.9504950
+IMG_5483_0153.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.46796875 0.50000000 0.38281250 1.00000000,0 0.4625000 0.4801980 0.3750000 0.9603960
+IMG_5483_0154.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,0 0.46015625 0.50000000 0.38281250 1.00000000,0 0.4638889 0.4900990 0.3833333 0.9801980
+IMG_5483_0155.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.45078125 0.50000000 0.38281250 1.00000000,0 0.45078125 0.50000000 0.38281250 1.00000000
+IMG_5483_0156.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44921875 0.50000000 0.38281250 1.00000000,0 0.44921875 0.50000000 0.38281250 1.00000000
+IMG_5483_0157.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44843750 0.50000000 0.38125000 1.00000000,0 0.44843750 0.50000000 0.38125000 1.00000000
+IMG_5483_0158.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44531250 0.50000000 0.37812500 1.00000000,0 0.44531250 0.50000000 0.37812500 1.00000000
+IMG_5483_0159.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.43593750 0.50000000 0.37500000 1.00000000,0 0.43593750 0.50000000 0.37500000 1.00000000
+IMG_5483_0160.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.43046875 0.50000000 0.37343750 1.00000000,0 0.43046875 0.50000000 0.37343750 1.00000000
+IMG_5483_0161.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.42890625 0.49722222 0.36718750 0.99444444,0 0.42890625 0.49722222 0.36718750 0.99444444
+IMG_5483_0162.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.43437500 0.51111111 0.35937500 0.97777778,0 0.43437500 0.51111111 0.35937500 0.97777778
+IMG_5483_0163.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44218750 0.53194444 0.34687500 0.93611111,0 0.44218750 0.53194444 0.34687500 0.93611111
+IMG_5483_0166.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47109375 0.58333333 0.30156250 0.83333333,0 0.47109375 0.58333333 0.30156250 0.83333333
+IMG_5483_0167.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47187500 0.58055556 0.29375000 0.83888889,0 0.47187500 0.58055556 0.29375000 0.83888889
+IMG_5483_0215.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.51718750 0.34166667 0.25000000 0.68333333,0 0.51718750 0.34166667 0.25000000 0.68333333
+IMG_5483_0216.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.51718750 0.32777778 0.25625000 0.65555556,0 0.51718750 0.32777778 0.25625000 0.65555556
+IMG_5483_0217.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.51406250 0.32638889 0.26250000 0.65277778,0 0.51406250 0.32638889 0.26250000 0.65277778
+IMG_5483_0218.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.52031250 0.32361111 0.26250000 0.64722222,0 0.52031250 0.32361111 0.26250000 0.64722222
+IMG_5483_0219.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.53437500 0.32500000 0.26562500 0.65000000,0 0.53437500 0.32500000 0.26562500 0.65000000
+IMG_5483_0220.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.55312500 0.32500000 0.27187500 0.65000000,0 0.55312500 0.32500000 0.27187500 0.65000000
+IMG_5483_0221.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.56953125 0.32638889 0.27031250 0.65277778,0 0.56953125 0.32638889 0.27031250 0.65277778
+IMG_5483_0222.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.58359375 0.33333333 0.27031250 0.66666667,0 0.58359375 0.33333333 0.27031250 0.66666667
+IMG_5483_0223.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.58203125 0.34027778 0.26718750 0.68055556,0 0.58203125 0.34027778 0.26718750 0.68055556
+IMG_5483_0239.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.56093750 0.34583333 0.28437500 0.69166667,0 0.56093750 0.34583333 0.28437500 0.69166667
+IMG_5483_0240.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.56718750 0.34722222 0.28437500 0.69444444,0 0.56718750 0.34722222 0.28437500 0.69444444
+IMG_5484_0001.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.53046875 0.33888889 0.27968750 0.67777778,1 0.53046875 0.33888889 0.27968750 0.67777778
+IMG_5484_0026.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.50859375 0.40277778 0.28906250 0.80555556,1 0.50859375 0.40277778 0.28906250 0.80555556
+IMG_5484_0027.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.50390625 0.39583333 0.29218750 0.79166667,1 0.50390625 0.39583333 0.29218750 0.79166667
+IMG_5484_0028.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.49765625 0.39722222 0.29531250 0.79444444,1 0.49765625 0.39722222 0.29531250 0.79444444
+IMG_5484_0029.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.49296875 0.39722222 0.29531250 0.79444444,1 0.49296875 0.39722222 0.29531250 0.79444444
+IMG_5484_0030.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.48984375 0.39583333 0.28906250 0.79166667,1 0.48984375 0.39583333 0.28906250 0.79166667
+IMG_5484_0031.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47968750 0.40694444 0.27500000 0.81388889,1 0.47968750 0.40694444 0.27500000 0.81388889
+IMG_5484_0077.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.48515625 0.35277778 0.27968750 0.70555556,1 0.48515625 0.35277778 0.27968750 0.70555556
+IMG_5484_0078.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.45625000 0.35000000 0.28125000 0.70000000,1 0.45625000 0.35000000 0.28125000 0.70000000
+IMG_5484_0106.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.66015625 0.34027778 0.32343750 0.68055556,1 0.66015625 0.34027778 0.32343750 0.68055556
+IMG_5484_0107.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.63515625 0.33750000 0.32343750 0.67500000,1 0.63515625 0.33750000 0.32343750 0.67500000
+IMG_5484_0108.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.60468750 0.33333333 0.32500000 0.66666667,1 0.60468750 0.33333333 0.32500000 0.66666667
+IMG_5484_0109.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.57734375 0.33750000 0.32343750 0.67500000,1 0.57734375 0.33750000 0.32343750 0.67500000
+IMG_5484_0139.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.55625000 0.53333333 0.30312500 0.93333333,1 0.5541667 0.5074257 0.3027778 0.8168317
+IMG_5484_0141.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.56015625 0.44305556 0.30156250 0.88611111,1 0.56015625 0.44305556 0.30156250 0.88611111
+IMG_5484_0146.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.52890625 0.38055556 0.28281250 0.76111111,1 0.52890625 0.38055556 0.28281250 0.76111111
+IMG_5484_0147.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.52890625 0.37222222 0.28593750 0.74444444,1 0.52890625 0.37222222 0.28593750 0.74444444
+IMG_5484_0148.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.51171875 0.37361111 0.29218750 0.74722222,1 0.51171875 0.37361111 0.29218750 0.74722222
+IMG_5484_0149.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.49296875 0.37361111 0.29531250 0.74722222,1 0.49296875 0.37361111 0.29531250 0.74722222
+IMG_5484_0150.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47578125 0.38472222 0.29218750 0.76944444,1 0.47578125 0.38472222 0.29218750 0.76944444
+IMG_5484_0151.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47421875 0.42500000 0.29218750 0.85000000,1 0.47421875 0.42500000 0.29218750 0.85000000
+IMG_5484_0153.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47500000 0.43055556 0.29375000 0.86111111,1 0.47500000 0.43055556 0.29375000 0.86111111
+IMG_5484_0154.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47578125 0.42083333 0.29218750 0.84166667,1 0.47578125 0.42083333 0.29218750 0.84166667
+IMG_5484_0155.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46796875 0.43333333 0.29531250 0.86666667,1 0.46796875 0.43333333 0.29531250 0.86666667
+IMG_5484_0156.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46171875 0.44166667 0.29531250 0.88333333,1 0.46171875 0.44166667 0.29531250 0.88333333
+IMG_5484_0157.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.45859375 0.44166667 0.29531250 0.88333333,1 0.45859375 0.44166667 0.29531250 0.88333333
+IMG_5484_0159.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46250000 0.45000000 0.29375000 0.90000000,1 0.46250000 0.45000000 0.29375000 0.90000000
+IMG_5484_0161.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46562500 0.44861111 0.29687500 0.89722222,1 0.46562500 0.44861111 0.29687500 0.89722222
+IMG_5484_0162.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46718750 0.45277778 0.29687500 0.90555556,1 0.46718750 0.45277778 0.29687500 0.90555556
+IMG_5484_0165.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47421875 0.45416667 0.29843750 0.90833333,1 0.47421875 0.45416667 0.29843750 0.90833333
+IMG_5484_0167.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47734375 0.45277778 0.29843750 0.90555556,1 0.47734375 0.45277778 0.29843750 0.90555556
+IMG_5484_0168.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47734375 0.45000000 0.29843750 0.90000000,1 0.47734375 0.45000000 0.29843750 0.90000000
+IMG_5484_0169.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47265625 0.45277778 0.29843750 0.90555556,1 0.47265625 0.45277778 0.29843750 0.90555556
+IMG_5484_0170.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46640625 0.44722222 0.29843750 0.89444444,1 0.46640625 0.44722222 0.29843750 0.89444444
+IMG_5484_0174.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46875000 0.46111111 0.30000000 0.92222222,1 0.46875000 0.46111111 0.30000000 0.92222222
+IMG_5484_0179.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,1 0.46796875 0.52916667 0.30781250 0.94166667,1 0.4652778 0.5099010 0.3083333 0.9009901
+IMG_5484_0180.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,1 0.46562500 0.52638889 0.30937500 0.94722222,1 0.4652778 0.5074257 0.3083333 0.8960396
+IMG_5484_0185.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.45468750 0.48333333 0.31250000 0.96666667,1 0.4513889 0.4801980 0.3083333 0.8415842
+IMG_5484_0192.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.43984375 0.46388889 0.32031250 0.92777778,1 0.4388889 0.4628713 0.3166667 0.8267327
+IMG_5484_0199.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.44062500 0.43194444 0.32500000 0.86388889,1 0.4347222 0.4455446 0.3194444 0.8316832
+IMG_5484_0201.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,1 0.44140625 0.44027778 0.32343750 0.88055556,1 0.4388889 0.4306931 0.3222222 0.8118812
+IMG_5484_0203.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.43828125 0.41666667 0.31718750 0.83333333,1 0.4375000 0.4282178 0.3138889 0.7871287
+IMG_5484_0204.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.43828125 0.41666667 0.31718750 0.83333333,1 0.4388889 0.4306931 0.3166667 0.7821782
+IMG_5484_0209.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and below carton,1 0.43984375 0.41527778 0.31718750 0.83055556,1 0.4375000 0.4381188 0.3138889 0.7970297
+IMG_5484_0214.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude carton shadow,1 0.43984375 0.42916667 0.32343750 0.85833333,1 0.4375000 0.4306931 0.3194444 0.8217822
+IMG_5484_0215.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.43984375 0.43055556 0.32031250 0.86111111,1 0.43984375 0.43055556 0.32031250 0.86111111
+IMG_5484_0225.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.44609375 0.44583333 0.33281250 0.89166667,1 0.44609375 0.44583333 0.33281250 0.89166667
+IMG_5484_0226.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.43671875 0.43888889 0.33593750 0.87777778,1 0.43671875 0.43888889 0.33593750 0.87777778
+IMG_5484_0227.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.42421875 0.43611111 0.34218750 0.87222222,1 0.42421875 0.43611111 0.34218750 0.87222222
+IMG_5484_0228.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.41328125 0.43472222 0.34218750 0.86944444,1 0.41328125 0.43472222 0.34218750 0.86944444
+IMG_5484_0243.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and beside carton,1 0.54453125 0.32916667 0.20468750 0.65833333,1 0.5319444 0.4207921 0.1805556 0.4752475
+IMG_5484_0247.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above and beside carton,1 0.57968750 0.29722222 0.20000000 0.59444444,1 0.5694444 0.3316832 0.1722222 0.5445545
+IMG_5484_0248.jpg,fixed,box reaches image edge; product may be partially out of frame,Exclude floor above carton,1 0.57578125 0.30000000 0.17656250 0.60000000,1 0.5736111 0.3316832 0.1694444 0.5544554
+IMG_5485_0064.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46640625 0.40833333 0.16093750 0.81666667,0 0.46640625 0.40833333 0.16093750 0.81666667
+IMG_5485_0065.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47343750 0.42500000 0.16562500 0.85000000,0 0.47343750 0.42500000 0.16562500 0.85000000
+IMG_5485_0066.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47578125 0.43333333 0.17031250 0.86666667,0 0.47578125 0.43333333 0.17031250 0.86666667
+IMG_5485_0067.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47656250 0.44305556 0.17500000 0.88611111,0 0.47656250 0.44305556 0.17500000 0.88611111
+IMG_5485_0068.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48437500 0.44444444 0.17812500 0.88888889,0 0.48437500 0.44444444 0.17812500 0.88888889
+IMG_5485_0069.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48671875 0.44583333 0.18281250 0.89166667,0 0.48671875 0.44583333 0.18281250 0.89166667
+IMG_5485_0070.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47968750 0.46527778 0.19062500 0.93055556,0 0.47968750 0.46527778 0.19062500 0.93055556
+IMG_5485_0071.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46953125 0.47916667 0.19843750 0.95833333,0 0.46953125 0.47916667 0.19843750 0.95833333
+IMG_5485_0072.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47031250 0.49166667 0.20000000 0.98333333,0 0.47031250 0.49166667 0.20000000 0.98333333
+IMG_5485_0073.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46796875 0.50000000 0.20156250 1.00000000,0 0.46796875 0.50000000 0.20156250 1.00000000
+IMG_5485_0074.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46796875 0.50000000 0.20156250 1.00000000,0 0.46796875 0.50000000 0.20156250 1.00000000
+IMG_5485_0075.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46875000 0.50000000 0.20000000 1.00000000,0 0.46875000 0.50000000 0.20000000 1.00000000
+IMG_5485_0076.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47578125 0.50000000 0.19531250 1.00000000,0 0.47578125 0.50000000 0.19531250 1.00000000
+IMG_5485_0077.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48046875 0.50000000 0.19218750 1.00000000,0 0.48046875 0.50000000 0.19218750 1.00000000
+IMG_5485_0122.jpg,ok,segmentation review,Acceptable visible-product box,0 0.58281250 0.44444444 0.10937500 0.47777778,0 0.58281250 0.44444444 0.10937500 0.47777778
+IMG_5485_0123.jpg,ok,segmentation review,Acceptable visible-product box,0 0.59531250 0.41527778 0.11250000 0.48055556,0 0.59531250 0.41527778 0.11250000 0.48055556
+IMG_5485_0124.jpg,ok,segmentation review,Acceptable visible-product box,0 0.60859375 0.46111111 0.11406250 0.48888889,0 0.60859375 0.46111111 0.11406250 0.48888889
+IMG_5485_0125.jpg,ok,segmentation review,Acceptable visible-product box,0 0.59843750 0.51388889 0.11250000 0.47222222,0 0.59843750 0.51388889 0.11250000 0.47222222
+IMG_5485_0126.jpg,ok,segmentation review,Acceptable visible-product box,0 0.58359375 0.51527778 0.11093750 0.47500000,0 0.58359375 0.51527778 0.11093750 0.47500000
+IMG_5485_0127.jpg,ok,segmentation review,Acceptable visible-product box,0 0.54843750 0.48750000 0.10937500 0.51388889,0 0.54843750 0.48750000 0.10937500 0.51388889
+IMG_5485_0128.jpg,ok,segmentation review,Acceptable visible-product box,0 0.50234375 0.46111111 0.11093750 0.51666667,0 0.50234375 0.46111111 0.11093750 0.51666667
+IMG_5485_0129.jpg,ok,segmentation review,Acceptable visible-product box,0 0.47343750 0.47222222 0.11250000 0.53888889,0 0.47343750 0.47222222 0.11250000 0.53888889
+IMG_5485_0130.jpg,ok,segmentation review,Acceptable visible-product box,0 0.46093750 0.47777778 0.11562500 0.55555556,0 0.46093750 0.47777778 0.11562500 0.55555556
+IMG_5485_0131.jpg,ok,segmentation review,Acceptable visible-product box,0 0.46171875 0.43750000 0.12031250 0.58611111,0 0.46171875 0.43750000 0.12031250 0.58611111
+IMG_5485_0132.jpg,ok,segmentation review,Acceptable visible-product box,0 0.49687500 0.43750000 0.12187500 0.61388889,0 0.49687500 0.43750000 0.12187500 0.61388889
+IMG_5485_0133.jpg,ok,segmentation review,Acceptable visible-product box,0 0.52421875 0.45416667 0.12343750 0.60277778,0 0.52421875 0.45416667 0.12343750 0.60277778
+IMG_5485_0134.jpg,ok,segmentation review,Acceptable visible-product box,0 0.53984375 0.46805556 0.12656250 0.61944444,0 0.53984375 0.46805556 0.12656250 0.61944444
+IMG_5485_0135.jpg,ok,segmentation review,Acceptable visible-product box,0 0.54453125 0.45416667 0.12968750 0.63611111,0 0.54453125 0.45416667 0.12968750 0.63611111
+IMG_5485_0136.jpg,ok,segmentation review,Acceptable visible-product box,0 0.54531250 0.43888889 0.13437500 0.67777778,0 0.54531250 0.43888889 0.13437500 0.67777778
+IMG_5485_0137.jpg,ok,segmentation review,Acceptable visible-product box,0 0.53984375 0.44444444 0.13906250 0.70000000,0 0.53984375 0.44444444 0.13906250 0.70000000
+IMG_5485_0138.jpg,ok,segmentation review,Acceptable visible-product box,0 0.53750000 0.48611111 0.14375000 0.76111111,0 0.53750000 0.48611111 0.14375000 0.76111111
+IMG_5485_0139.jpg,ok,segmentation review,Acceptable visible-product box,0 0.54765625 0.46666667 0.15156250 0.78333333,0 0.54765625 0.46666667 0.15156250 0.78333333
+IMG_5485_0140.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57031250 0.47777778 0.15937500 0.85555556,0 0.57031250 0.47777778 0.15937500 0.85555556
+IMG_5485_0141.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57968750 0.47916667 0.16562500 0.88611111,0 0.57968750 0.47916667 0.16562500 0.88611111
+IMG_5485_0142.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57578125 0.53750000 0.16718750 0.91388889,0 0.57578125 0.53750000 0.16718750 0.91388889
+IMG_5485_0143.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.56640625 0.56666667 0.16718750 0.86666667,0 0.56640625 0.56666667 0.16718750 0.86666667
+IMG_5485_0144.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.55468750 0.55833333 0.16875000 0.88333333,0 0.55468750 0.55833333 0.16875000 0.88333333
+IMG_5485_0145.jpg,fixed,segmentation review,Restore missing bottle cap and exclude floor,0 0.56562500 0.55833333 0.17187500 0.76111111,0 0.5638889 0.4603960 0.1722222 0.8910891
+IMG_5485_0146.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57421875 0.45555556 0.17031250 0.87222222,0 0.57421875 0.45555556 0.17031250 0.87222222
+IMG_5485_0147.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57187500 0.49861111 0.16875000 0.85833333,0 0.57187500 0.49861111 0.16875000 0.85833333
+IMG_5485_0148.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57343750 0.54583333 0.16875000 0.89722222,0 0.57343750 0.54583333 0.16875000 0.89722222
+IMG_5485_0149.jpg,ok,segmentation review,Acceptable visible-product box,0 0.57109375 0.50555556 0.17031250 0.85000000,0 0.57109375 0.50555556 0.17031250 0.85000000
+IMG_5485_0150.jpg,ok,segmentation review,Acceptable visible-product box,0 0.56640625 0.50416667 0.17031250 0.84722222,0 0.56640625 0.50416667 0.17031250 0.84722222
+IMG_5485_0151.jpg,ok,segmentation review,Acceptable visible-product box,0 0.56718750 0.50972222 0.16875000 0.85277778,0 0.56718750 0.50972222 0.16875000 0.85277778
+IMG_5485_0152.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.57265625 0.53888889 0.16718750 0.92222222,0 0.57265625 0.53888889 0.16718750 0.92222222
+IMG_5485_0154.jpg,ok,segmentation review,Acceptable visible-product box,0 0.56796875 0.49444444 0.16718750 0.83333333,0 0.56796875 0.49444444 0.16718750 0.83333333
+IMG_5485_0155.jpg,ok,segmentation review,Acceptable visible-product box,0 0.56640625 0.48750000 0.16718750 0.83055556,0 0.56640625 0.48750000 0.16718750 0.83055556
+IMG_5485_0194.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49921875 0.56111111 0.20468750 0.87777778,0 0.49921875 0.56111111 0.20468750 0.87777778
+IMG_5485_0195.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49609375 0.56805556 0.20156250 0.86388889,0 0.49609375 0.56805556 0.20156250 0.86388889
+IMG_5485_0196.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49296875 0.57083333 0.20468750 0.85833333,0 0.49296875 0.57083333 0.20468750 0.85833333
+IMG_5485_0197.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49375000 0.56805556 0.20625000 0.86388889,0 0.49375000 0.56805556 0.20625000 0.86388889
+IMG_5485_0198.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.48984375 0.56527778 0.20468750 0.86944444,0 0.48984375 0.56527778 0.20468750 0.86944444
+IMG_5485_0243.jpg,ok,segmentation review,Acceptable visible-product box,0 0.56640625 0.54027778 0.16718750 0.80277778,0 0.56640625 0.54027778 0.16718750 0.80277778
+IMG_5486_0116.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.50781250 0.32361111 0.13750000 0.64722222,1 0.50781250 0.32361111 0.13750000 0.64722222
+IMG_5486_0117.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.48671875 0.31250000 0.15156250 0.62500000,1 0.48671875 0.31250000 0.15156250 0.62500000
+IMG_5486_0118.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.48125000 0.31666667 0.15937500 0.63333333,1 0.48125000 0.31666667 0.15937500 0.63333333
+IMG_5486_0120.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.51562500 0.36944444 0.15625000 0.73888889,1 0.51562500 0.36944444 0.15625000 0.73888889
+IMG_5486_0121.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.52187500 0.37500000 0.16250000 0.75000000,1 0.52187500 0.37500000 0.16250000 0.75000000
+IMG_5486_0122.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.53281250 0.35416667 0.17187500 0.70833333,1 0.53281250 0.35416667 0.17187500 0.70833333
+IMG_5486_0123.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.54296875 0.35833333 0.17968750 0.71666667,1 0.54296875 0.35833333 0.17968750 0.71666667
+IMG_5486_0124.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.54531250 0.38472222 0.18125000 0.76944444,1 0.54531250 0.38472222 0.18125000 0.76944444
+IMG_5486_0125.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.54140625 0.41666667 0.18593750 0.83333333,1 0.54140625 0.41666667 0.18593750 0.83333333
+IMG_5486_0126.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.53515625 0.44583333 0.18906250 0.89166667,1 0.53515625 0.44583333 0.18906250 0.89166667
+IMG_5486_0127.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.52500000 0.49583333 0.19062500 0.99166667,1 0.52500000 0.49583333 0.19062500 0.99166667
+IMG_5487_0016.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50859375 0.37500000 0.17656250 0.75000000,0 0.50859375 0.37500000 0.17656250 0.75000000
+IMG_5487_0017.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50859375 0.37361111 0.17656250 0.74722222,0 0.50859375 0.37361111 0.17656250 0.74722222
+IMG_5487_0019.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50625000 0.37638889 0.17812500 0.75277778,0 0.50625000 0.37638889 0.17812500 0.75277778
+IMG_5487_0021.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50390625 0.37777778 0.17968750 0.75555556,0 0.50390625 0.37777778 0.17968750 0.75555556
+IMG_5487_0023.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50781250 0.38055556 0.18125000 0.76111111,0 0.50781250 0.38055556 0.18125000 0.76111111
+IMG_5487_0024.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50703125 0.38472222 0.17968750 0.76944444,0 0.50703125 0.38472222 0.17968750 0.76944444
+IMG_5487_0025.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50781250 0.38333333 0.18125000 0.76666667,0 0.50781250 0.38333333 0.18125000 0.76666667
+IMG_5487_0027.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50781250 0.39027778 0.18125000 0.78055556,0 0.50781250 0.39027778 0.18125000 0.78055556
+IMG_5487_0028.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50390625 0.38194444 0.18281250 0.76388889,0 0.50390625 0.38194444 0.18281250 0.76388889
+IMG_5487_0029.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50078125 0.38750000 0.18593750 0.77500000,0 0.50078125 0.38750000 0.18593750 0.77500000
+IMG_5487_0030.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50703125 0.40416667 0.18593750 0.80833333,0 0.50703125 0.40416667 0.18593750 0.80833333
+IMG_5487_0041.jpg,ok,segmentation review,Acceptable visible-product box,0 0.51484375 0.43888889 0.10781250 0.41666667,0 0.51484375 0.43888889 0.10781250 0.41666667
+IMG_5487_0042.jpg,ok,segmentation review,Acceptable visible-product box,0 0.52812500 0.47777778 0.10625000 0.40000000,0 0.52812500 0.47777778 0.10625000 0.40000000
+IMG_5487_0046.jpg,ok,segmentation review,Acceptable visible-product box,0 0.50546875 0.46527778 0.10468750 0.38055556,0 0.50546875 0.46527778 0.10468750 0.38055556
+IMG_5487_0047.jpg,ok,segmentation review,Acceptable visible-product box,0 0.49062500 0.45555556 0.11875000 0.38333333,0 0.49062500 0.45555556 0.11875000 0.38333333
+IMG_5487_0048.jpg,ok,segmentation review,Acceptable visible-product box,0 0.48593750 0.43194444 0.11875000 0.39166667,0 0.48593750 0.43194444 0.11875000 0.39166667
+IMG_5487_0049.jpg,ok,segmentation review,Acceptable visible-product box,0 0.49843750 0.41527778 0.11562500 0.39166667,0 0.49843750 0.41527778 0.11562500 0.39166667
+IMG_5487_0050.jpg,ok,segmentation review,Acceptable visible-product box,0 0.50468750 0.39722222 0.11562500 0.39444444,0 0.50468750 0.39722222 0.11562500 0.39444444
+IMG_5487_0051.jpg,ok,segmentation review,Acceptable visible-product box,0 0.50546875 0.38055556 0.11406250 0.38888889,0 0.50546875 0.38055556 0.11406250 0.38888889
+IMG_5487_0136.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.55468750 0.40000000 0.20000000 0.80000000,0 0.55468750 0.40000000 0.20000000 0.80000000
+IMG_5487_0137.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.55468750 0.42361111 0.20000000 0.84722222,0 0.55468750 0.42361111 0.20000000 0.84722222
+IMG_5487_0211.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.54062500 0.35000000 0.14687500 0.70000000,0 0.54062500 0.35000000 0.14687500 0.70000000
+IMG_5487_0214.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44921875 0.45277778 0.20156250 0.90555556,0 0.44921875 0.45277778 0.20156250 0.90555556
+IMG_5487_0215.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44140625 0.46805556 0.21093750 0.93611111,0 0.44140625 0.46805556 0.21093750 0.93611111
+IMG_5487_0216.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44453125 0.47500000 0.21406250 0.95000000,0 0.44453125 0.47500000 0.21406250 0.95000000
+IMG_5487_0217.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.44609375 0.47361111 0.22031250 0.94722222,0 0.44609375 0.47361111 0.22031250 0.94722222
+IMG_5487_0218.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.45234375 0.46527778 0.22343750 0.93055556,0 0.45234375 0.46527778 0.22343750 0.93055556
+IMG_5487_0219.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.46171875 0.46527778 0.22343750 0.93055556,0 0.46171875 0.46527778 0.22343750 0.93055556
+IMG_5487_0220.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,0 0.46406250 0.47500000 0.22187500 0.95000000,0 0.46406250 0.47500000 0.22187500 0.95000000
+IMG_5487_0221.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.46718750 0.48611111 0.22187500 0.97222222,0 0.46718750 0.48611111 0.22187500 0.97222222
+IMG_5487_0222.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47109375 0.49166667 0.22031250 0.98333333,0 0.47109375 0.49166667 0.22031250 0.98333333
+IMG_5487_0223.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47578125 0.49583333 0.22031250 0.99166667,0 0.47578125 0.49583333 0.22031250 0.99166667
+IMG_5487_0224.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.49062500 0.52222222 0.21562500 0.95555556,0 0.49062500 0.52222222 0.21562500 0.95555556
+IMG_5487_0225.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50468750 0.54027778 0.21250000 0.91944444,0 0.50468750 0.54027778 0.21250000 0.91944444
+IMG_5487_0226.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.51718750 0.55000000 0.20937500 0.90000000,0 0.51718750 0.55000000 0.20937500 0.90000000
+IMG_5487_0227.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.52734375 0.56666667 0.20156250 0.86666667,0 0.52734375 0.56666667 0.20156250 0.86666667
+IMG_5487_0249.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.62734375 0.33888889 0.16406250 0.67777778,0 0.62734375 0.33888889 0.16406250 0.67777778
+IMG_5487_0250.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore base of bottle,0 0.61250000 0.33194444 0.16875000 0.66388889,0 0.6083333 0.3539604 0.1666667 0.7079208
+IMG_5487_0251.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore base of bottle,0 0.59453125 0.33472222 0.17343750 0.66944444,0 0.5916667 0.3514851 0.1722222 0.7029703
+IMG_5487_0252.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore base of bottle,0 0.57421875 0.35000000 0.18281250 0.70000000,0 0.5736111 0.3712871 0.1861111 0.7425743
+IMG_5487_0253.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore base of bottle,0 0.55468750 0.35555556 0.18750000 0.71111111,0 0.5541667 0.3787129 0.1916667 0.7574257
+IMG_5487_0254.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore base of bottle,0 0.53906250 0.35694444 0.19375000 0.71388889,0 0.5361111 0.3836634 0.1944444 0.7574257
+IMG_5488_0048.jpg,ok,segmentation review,Acceptable visible-product box,1 0.54062500 0.58472222 0.11250000 0.44166667,1 0.54062500 0.58472222 0.11250000 0.44166667
+IMG_5488_0049.jpg,ok,segmentation review,Acceptable visible-product box,1 0.55468750 0.55763889 0.11250000 0.45972222,1 0.55468750 0.55763889 0.11250000 0.45972222
+IMG_5488_0050.jpg,ok,segmentation review,Acceptable visible-product box,1 0.57031250 0.54097222 0.11562500 0.47638889,1 0.57031250 0.54097222 0.11562500 0.47638889
+IMG_5488_0051.jpg,ok,segmentation review,Acceptable visible-product box,1 0.57343750 0.53819444 0.11562500 0.48750000,1 0.57343750 0.53819444 0.11562500 0.48750000
+IMG_5488_0052.jpg,ok,segmentation review,Acceptable visible-product box,1 0.58046875 0.51805556 0.11718750 0.49722222,1 0.58046875 0.51805556 0.11718750 0.49722222
+IMG_5488_0053.jpg,ok,segmentation review,Acceptable visible-product box,1 0.57890625 0.49305556 0.11718750 0.52500000,1 0.57890625 0.49305556 0.11718750 0.52500000
+IMG_5488_0054.jpg,ok,segmentation review,Acceptable visible-product box,1 0.58125000 0.46250000 0.12187500 0.55833333,1 0.58125000 0.46250000 0.12187500 0.55833333
+IMG_5488_0056.jpg,ok,segmentation review,Acceptable visible-product box,1 0.57812500 0.43750000 0.12812500 0.63055556,1 0.57812500 0.43750000 0.12812500 0.63055556
+IMG_5488_0073.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.53593750 0.45902778 0.17500000 0.91805556,1 0.53593750 0.45902778 0.17500000 0.91805556
+IMG_5488_0074.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.53750000 0.45902778 0.17500000 0.91805556,1 0.53750000 0.45902778 0.17500000 0.91805556
+IMG_5488_0076.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.54296875 0.45555556 0.17031250 0.91111111,1 0.54296875 0.45555556 0.17031250 0.91111111
+IMG_5488_0133.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore protruding side of bottle,1 0.57656250 0.42500000 0.21250000 0.85000000,1 0.5611111 0.4257426 0.2388889 0.8514851
+IMG_5488_0134.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore protruding side of bottle,1 0.57343750 0.44305556 0.22187500 0.88611111,1 0.5597222 0.4405941 0.2416667 0.8811881
+IMG_5488_0135.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore protruding side of bottle,1 0.55703125 0.47361111 0.22656250 0.94722222,1 0.5458333 0.4653465 0.2416667 0.9306931
+IMG_5488_0137.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore protruding side of bottle,1 0.59765625 0.46666667 0.22031250 0.93333333,1 0.5708333 0.4628713 0.2750000 0.9257426
+IMG_5488_0160.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47421875 0.44861111 0.22656250 0.89722222,1 0.47421875 0.44861111 0.22656250 0.89722222
+IMG_5488_0162.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.47968750 0.45138889 0.22812500 0.90277778,1 0.47968750 0.45138889 0.22812500 0.90277778
+IMG_5488_0191.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.46171875 0.48333333 0.25156250 0.96666667,1 0.46171875 0.48333333 0.25156250 0.96666667
+IMG_5488_0220.jpg,ok,segmentation review,Acceptable visible-product box,1 0.43750000 0.43055556 0.16250000 0.68888889,1 0.43750000 0.43055556 0.16250000 0.68888889
+IMG_5488_0222.jpg,ok,segmentation review,Acceptable visible-product box,1 0.44218750 0.41805556 0.15312500 0.69722222,1 0.44218750 0.41805556 0.15312500 0.69722222
+IMG_5488_0223.jpg,ok,segmentation review,Acceptable visible-product box,1 0.44531250 0.38750000 0.15625000 0.71944444,1 0.44531250 0.38750000 0.15625000 0.71944444
+IMG_5488_0224.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,1 0.44218750 0.36944444 0.15937500 0.73888889,1 0.44218750 0.36944444 0.15937500 0.73888889
+IMG_5488_0225.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,1 0.44765625 0.37083333 0.17031250 0.74166667,1 0.44765625 0.37083333 0.17031250 0.74166667
+IMG_5488_0226.jpg,ok,box reaches image edge; product may be partially out of frame; segmentation review,Acceptable visible-product box,1 0.45234375 0.37777778 0.17343750 0.75555556,1 0.45234375 0.37777778 0.17343750 0.75555556
+IMG_5488_0227.jpg,ok,segmentation review,Acceptable visible-product box,1 0.45234375 0.43611111 0.16718750 0.73333333,1 0.45234375 0.43611111 0.16718750 0.73333333
+IMG_5488_0228.jpg,ok,segmentation review,Acceptable visible-product box,1 0.45546875 0.51388889 0.15468750 0.68888889,1 0.45546875 0.51388889 0.15468750 0.68888889
+IMG_5488_0229.jpg,ok,segmentation review,Acceptable visible-product box,1 0.47109375 0.53472222 0.14531250 0.65277778,1 0.47109375 0.53472222 0.14531250 0.65277778
+IMG_5488_0231.jpg,ok,segmentation review,Acceptable visible-product box,1 0.49765625 0.50416667 0.12968750 0.60277778,1 0.49765625 0.50416667 0.12968750 0.60277778
+IMG_5488_0232.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48750000 0.47083333 0.12812500 0.59166667,1 0.48750000 0.47083333 0.12812500 0.59166667
+IMG_5488_0233.jpg,ok,segmentation review,Acceptable visible-product box,1 0.47031250 0.43472222 0.13125000 0.58611111,1 0.47031250 0.43472222 0.13125000 0.58611111
+IMG_5488_0234.jpg,ok,segmentation review,Acceptable visible-product box,1 0.46093750 0.41527778 0.13125000 0.58611111,1 0.46093750 0.41527778 0.13125000 0.58611111
+IMG_5488_0235.jpg,ok,segmentation review,Acceptable visible-product box,1 0.46171875 0.39444444 0.13281250 0.58888889,1 0.46171875 0.39444444 0.13281250 0.58888889
+IMG_5488_0236.jpg,ok,segmentation review,Acceptable visible-product box,1 0.46953125 0.38194444 0.13593750 0.59166667,1 0.46953125 0.38194444 0.13593750 0.59166667
+IMG_5488_0237.jpg,ok,segmentation review,Acceptable visible-product box,1 0.47421875 0.36805556 0.12656250 0.58611111,1 0.47421875 0.36805556 0.12656250 0.58611111
+IMG_5488_0238.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48203125 0.35972222 0.12343750 0.58055556,1 0.48203125 0.35972222 0.12343750 0.58055556
+IMG_5488_0239.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48671875 0.34444444 0.12343750 0.58333333,1 0.48671875 0.34444444 0.12343750 0.58333333
+IMG_5488_0240.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48671875 0.33055556 0.12343750 0.59444444,1 0.48671875 0.33055556 0.12343750 0.59444444
+IMG_5488_0241.jpg,ok,segmentation review,Acceptable visible-product box,1 0.49062500 0.31805556 0.12187500 0.60277778,1 0.49062500 0.31805556 0.12187500 0.60277778
+IMG_5488_0242.jpg,ok,segmentation review,Acceptable visible-product box,1 0.49140625 0.33055556 0.12031250 0.60000000,1 0.49140625 0.33055556 0.12031250 0.60000000
+IMG_5488_0243.jpg,ok,segmentation review,Acceptable visible-product box,1 0.49140625 0.35416667 0.11718750 0.59722222,1 0.49140625 0.35416667 0.11718750 0.59722222
+IMG_5488_0244.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48671875 0.37500000 0.11718750 0.59444444,1 0.48671875 0.37500000 0.11718750 0.59444444
+IMG_5488_0245.jpg,ok,segmentation review,Acceptable visible-product box,1 0.48906250 0.39722222 0.11562500 0.58888889,1 0.48906250 0.39722222 0.11562500 0.58888889
+IMG_5488_0246.jpg,ok,segmentation review,Acceptable visible-product box,1 0.49687500 0.42222222 0.10937500 0.58333333,1 0.49687500 0.42222222 0.10937500 0.58333333
+IMG_5488_0247.jpg,ok,segmentation review,Acceptable visible-product box,1 0.50234375 0.44583333 0.10781250 0.58055556,1 0.50234375 0.44583333 0.10781250 0.58055556
+IMG_5488_0248.jpg,ok,segmentation review,Acceptable visible-product box,1 0.50625000 0.46944444 0.10625000 0.57777778,1 0.50625000 0.46944444 0.10625000 0.57777778
+IMG_5488_0249.jpg,ok,segmentation review,Acceptable visible-product box,1 0.50703125 0.48472222 0.10781250 0.58611111,1 0.50703125 0.48472222 0.10781250 0.58611111
+IMG_5488_0251.jpg,ok,segmentation review,Acceptable visible-product box,1 0.50625000 0.48750000 0.11250000 0.62500000,1 0.50625000 0.48750000 0.11250000 0.62500000
+IMG_5488_0252.jpg,ok,segmentation review,Acceptable visible-product box,1 0.51484375 0.49444444 0.11406250 0.63333333,1 0.51484375 0.49444444 0.11406250 0.63333333
+IMG_5488_0253.jpg,ok,segmentation review,Acceptable visible-product box,1 0.52343750 0.48750000 0.11562500 0.64166667,1 0.52343750 0.48750000 0.11562500 0.64166667
+IMG_5488_0254.jpg,ok,segmentation review,Acceptable visible-product box,1 0.52578125 0.47638889 0.11406250 0.64722222,1 0.52578125 0.47638889 0.11406250 0.64722222
+IMG_5488_0284.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.43437500 0.62222222 0.18437500 0.75555556,1 0.43437500 0.62222222 0.18437500 0.75555556
+IMG_5489_0092.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore rear cup lid and separate adjacent cups,1 0.53593750 0.10833333 0.16562500 0.21666667;0 0.52343750 0.38611111 0.20937500 0.39444444,0 0.5222222 0.3910891 0.2111111 0.3960396;1 0.5527778 0.0965347 0.1777778 0.1930693
+IMG_5489_0093.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore foreground cup base and left lid corner,1 0.54218750 0.07777778 0.17812500 0.15555556;0 0.51562500 0.34722222 0.21875000 0.42777778,0 0.5125000 0.3638614 0.2250000 0.4504950;1 0.5402778 0.0742574 0.1805556 0.1485149
+IMG_5489_0096.jpg,dropped,box reaches image edge; product may be partially out of frame,Rear lid cropped out and heavy overlap with foreground lid makes rear box ambiguous,1 0.54687500 0.11666667 0.13750000 0.23333333;0 0.48750000 0.25277778 0.25625000 0.50555556,
+IMG_5489_0196.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore lids and tighten around foreground cup,1 0.52187500 0.48055556 0.28750000 0.51666667;0 0.54687500 0.12777778 0.18750000 0.25555556,0 0.5541667 0.1262376 0.2027778 0.2524752;1 0.5138889 0.4975248 0.2666667 0.5099010
+IMG_5489_0197.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore lids and tighten around foreground cup,1 0.48750000 0.48611111 0.27500000 0.53888889;0 0.53437500 0.13333333 0.20000000 0.26666667,0 0.5375000 0.1287129 0.2138889 0.2574257;1 0.4875000 0.4925743 0.2750000 0.5396040
+IMG_5489_0202.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore foreground cup lid,1 0.46250000 0.46944444 0.28125000 0.45000000;0 0.54218750 0.18055556 0.20312500 0.36111111,0 0.5347222 0.1806931 0.2083333 0.3613861;1 0.4625000 0.4579208 0.2750000 0.4801980
+IMG_5490_0061.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore missing cup base,0 0.38515625 0.24722222 0.29218750 0.49444444,0 0.3875000 0.2648515 0.2972222 0.5297030
+IMG_5490_0062.jpg,fixed,box reaches image edge; product may be partially out of frame,Restore missing cup base,0 0.40625000 0.24583333 0.28750000 0.49166667,0 0.4055556 0.2648515 0.2888889 0.5297030
+IMG_5490_0063.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.42421875 0.25486111 0.27968750 0.50972222,0 0.42421875 0.25486111 0.27968750 0.50972222
+IMG_5490_0065.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.45937500 0.27708333 0.27812500 0.55416667,0 0.45937500 0.27708333 0.27812500 0.55416667
+IMG_5490_0066.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.47734375 0.25625000 0.27656250 0.51250000,0 0.47734375 0.25625000 0.27656250 0.51250000
+IMG_5490_0067.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50234375 0.23888889 0.27656250 0.47777778,0 0.50234375 0.23888889 0.27656250 0.47777778
+IMG_5490_0068.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.51718750 0.24305556 0.27187500 0.48611111,0 0.51718750 0.24305556 0.27187500 0.48611111
+IMG_5490_0069.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.52187500 0.25833333 0.26875000 0.51666667,0 0.52187500 0.25833333 0.26875000 0.51666667
+IMG_5490_0070.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,0 0.50468750 0.27638889 0.25937500 0.55277778,0 0.50468750 0.27638889 0.25937500 0.55277778
+IMG_5491_0085.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.50312500 0.25972222 0.32187500 0.51944444,1 0.50312500 0.25972222 0.32187500 0.51944444
+IMG_5491_0233.jpg,ok,box reaches image edge; product may be partially out of frame,Acceptable visible-product box,1 0.51484375 0.28333333 0.27343750 0.56666667,1 0.51484375 0.28333333 0.27343750 0.56666667
