@@ -14,10 +14,8 @@
 % The Current Maintainer of this work is sadekovlar.
 %
 % This work consists of the file misisarticle.cls.
-% Modified for this article: Cyrillic font fallback for Tectonic and XeLaTeX.
-% Original: https://github.com/sadekovlar/misis-article-latex/tree/7b16e2c99fc8e0eab64be02f10fd2077c956dc6f
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{misisarticle}[2026/08/23 v1.1 MISiS article template (modified Cyrillic fallback)]
+\ProvidesClass{misisarticle}[2026/08/23 v1.1 MISiS article template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
@@ -95,22 +93,28 @@
     BoldItalicFont=*-bolditalic,
     Ligatures=TeX,
   ]%
-  % В TeX Gyre Termes нет кириллицы. Tectonic берёт эти файлы из бандла.
-  \IfFontExistsTF{LibertinusSerif-Regular.otf}{%
-    \newfontfamily\cyrillicfont{LibertinusSerif-Regular.otf}[
-      BoldFont=LibertinusSerif-Bold.otf,
-      ItalicFont=LibertinusSerif-Italic.otf,
-      BoldItalicFont=LibertinusSerif-BoldItalic.otf,
-      Ligatures=TeX,
-    ]%
-    \let\cyrillicfontsf\cyrillicfont
-    \newfontfamily\cyrillicfonttt{DejaVuSansMono.ttf}%
-  }{%
-    \newfontfamily\cyrillicfont{Liberation Serif}[
-      Ligatures=TeX, SmallCapsFont={Liberation Serif}]%
-    \newfontfamily\cyrillicfontsf{Liberation Sans}%
-    \newfontfamily\cyrillicfonttt{Liberation Mono}%
-  }%
+  \newfontfamily\cyrillicfont{texgyretermes}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+    Ligatures=TeX,
+  ]%
+  \newfontfamily\cyrillicfontsf{texgyretermes}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+  ]%
+  \newfontfamily\cyrillicfonttt{texgyrecursor}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+  ]%
 }
 
 \setlength{\parindent}{0.51cm}

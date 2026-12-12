@@ -6,26 +6,26 @@
 
 ## Статья 
 
-- [article.tex](article.tex) — редактируемый исходник и главный файл. Рядом находится [misisarticle.cls](misisarticle.cls) из [шаблона Р. Садекова](https://github.com/sadekovlar/misis-article-latex) с исправлением запасных шрифтов для кириллицы.
+- [article.tex](article.tex) — редактируемый исходник и главный файл. Рядом находится неизменённый [misisarticle.cls](misisarticle.cls) из [шаблона Р. Садекова](https://github.com/sadekovlar/misis-article-latex).
 - [figures/](figures/) и [results/](results/) — рисунки и материалы эксперимента. Для сборки статьи обучение не требуется.
 - `example/` — неизменённый пример из шаблона, не часть статьи.
 
 Из корня репозитория выполните `make article` (Tectonic, результат — `build/article.pdf`). Альтернатива из шаблона — два прохода XeLaTeX:
 
 ```sh
-# Ubuntu: texlive-xetex texlive-latex-extra texlive-lang-cyrillic fonts-texgyre fonts-liberation
+# Ubuntu: texlive-xetex texlive-latex-extra texlive-lang-cyrillic
 mkdir -p build
 xelatex -halt-on-error -output-directory=build article.tex
 xelatex -halt-on-error -output-directory=build article.tex
 ```
 
-При наличии Times New Roman и Courier New используется оформление шаблона. Без этих системных шрифтов Tectonic берёт TeX Gyre Termes для латиницы, Libertinus Serif и DejaVu Sans Mono для кириллицы из своего бандла. Для указанной сборки XeLaTeX без Libertinus используются шрифты Liberation. PDF передаётся отдельно. Для пересылки исходников используйте полный архив проекта: `make dist` не включает рисунки статьи.
+Для сборки статьи нужны системные шрифты Times New Roman и Courier New, как в проверке шаблона. PDF передаётся отдельно. Для пересылки исходников используйте полный архив проекта: `make dist` не включает рисунки статьи.
 
 ## Данные и результаты
 
 Исходные видеозаписи сняты на смартфон. Архив YOLO изначально содержал 2149 кадров и 2362 рамки двух классов (`normal`, `defect`). Из 277 отмеченных кадров 51 исправлен, 225 оставлены без изменений, один исключён. После проверки осталось 2148 кадров и 2360 рамок: 1403 кадра для обучения, 300 для валидации, 301 для теста и 144 исключённых буферных кадра. Результаты не характеризуют качество на новых роликах, а разметка проверена лишь частично.
 
-Архив исходных кадров и веса в Git не включены.
+[Скачать размеченные кадры и разбиение (GitHub Release, `dataset-v1`)](https://github.com/Quocvo17/cv-defect-paper/releases/download/dataset-v1/defect-frames-dataset-v1.zip). В архиве есть исправленные метки YOLO, `data.yaml` и исходное разбиение эксперимента; буферные кадры хранятся отдельно и не указаны в `data.yaml`. [Скачать девять исходных видеозаписей (Google Drive)](https://drive.google.com/drive/folders/1BKVkWBCYux-qneHIGMmxai3m230d-YRr). Архив и веса в Git не включены.
 
 | Детектор | Режим | mAP@0,5 | mAP@0,5:0,95 | мс/кадр | кадр/с |
 |---|---|---:|---:|---:|---:|
@@ -37,6 +37,8 @@ xelatex -halt-on-error -output-directory=build article.tex
 EMA подняло mAP@0,5 в шести из семи сравнений, но снизило mAP@0,5:0,95 во всех семи. В [results/](results/) приведены полные таблицы (CSV, Markdown и LaTeX), разбиение по видео, аудит разметки, логи и кривые обучения, примеры детекций и график качества и задержки.
 
 ## Воспроизведение эксперимента
+
+Чтобы использовать готовое разбиение, распакуйте архив релиза и передайте Ultralytics абсолютный путь к его `data.yaml`. Команды ниже заново готовят разбиение из исходного неотредактированного архива YOLO и не предназначены для архива релиза.
 
 Использованы Tesla T4, Python 3.10, PyTorch 2.6.0 с CUDA 12.4, Ultralytics 8.3.181; 50 эпох, размер входа 640, пакет 8, FP32 и seed 42. Обратная операция `grid_sampler` для RT-DETR-L недетерминирована на CUDA.
 
