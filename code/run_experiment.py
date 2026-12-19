@@ -108,13 +108,18 @@ def evaluate(args, device, root, manifest, checkpoints, results):
     publish((with_ema - without).reset_index(), results, "table_4_temporal_delta",
             "Table 4. Temporal smoothing change (EMA minus no EMA)")
 
-    labels = [f"{row['Model']} — {row['Post-processing']}" +
-              (" + EMA" if row["Temporal EMA"] == "Yes" else "") for row in rows]
+    modes = {"NMS": "одиночный", "TTA + WBF": "с объединением"}
+    labels = [
+        f"{'Ансамбль' if row['Model'] == 'All three' else row['Model']}"
+        f" — {modes[row['Post-processing']]}"
+        + (", со сглаживанием" if row["Temporal EMA"] == "Yes" else "")
+        for row in rows
+    ]
     fig, (quality_ax, latency_ax) = plt.subplots(1, 2, sharey=True, figsize=(11, 6))
     quality_ax.barh(labels, table["mAP@0.5:0.95"], color="#27647b")
     latency_ax.barh(labels, table["Latency (ms/img)"], color="#a75043")
-    quality_ax.set(xlabel="mAP@0.5:0.95", xlim=(0, 1))
-    latency_ax.set(xlabel="Latency (ms/image)")
+    quality_ax.set(xlabel="Средняя точность (пороги 0,50–0,95)", xlim=(0, 1))
+    latency_ax.set(xlabel="Задержка (мс/кадр)")
     quality_ax.invert_yaxis()
     fig.tight_layout()
     fig.savefig(results / "quality_latency.png", dpi=220, bbox_inches="tight")
