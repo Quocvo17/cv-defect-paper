@@ -38,7 +38,7 @@
 \end{figure*}
 
 \section{Постановка задачи}
-По отдельному кадру требуется определить ограничивающую рамку каждого видимого изделия, его класс («неповреждённая упаковка» или «дефектная упаковка») и оценку уверенности. При обработке видео допускается использовать предыдущий кадр. Все варианты оцениваются на одной тестовой выборке.
+По отдельному кадру требуется определить ограничивающую рамку каждого видимого изделия, его класс («неповреждённая упаковка» или «дефектная упаковка») и оценку уверенности. При обработке видео допускается использовать предыдущий кадр. Все варианты оцениваются на одной тестовой выборке; примеры её кадров приведены на рис.~\ref{fig:source-frames}.
 
 \section{Решение}
 \subsection{Данные и разбиение}
@@ -85,7 +85,7 @@
 \end{figure*}
 
 \subsection{Методы постобработки}
-Базовый режим использует одно представление кадра. Метод подавления немаксимумов оставляет наиболее уверенную рамку и подавляет перекрывающиеся рамки того же класса при мере перекрытия выше 0,70~\cite{nms}. Архитектура детектора RT-DETR-L не требует подавления немаксимумов, однако в опыте оно применялось и к нему с тем же порогом, чтобы базовый режим был одинаковым для всех детекторов.
+Сравнение методов по точности и задержке сведено на рис.~\ref{fig:quality-latency}. Базовый режим использует одно представление кадра. Метод подавления немаксимумов оставляет наиболее уверенную рамку и подавляет перекрывающиеся рамки того же класса при мере перекрытия выше 0,70~\cite{nms}. Архитектура детектора RT-DETR-L не требует подавления немаксимумов, однако в опыте оно применялось и к нему с тем же порогом, чтобы базовый режим был одинаковым для всех детекторов.
 
 Аугментация при выводе~\cite{tta} включает четыре прохода: исходные виды 640 и 480 пикселей, отражённые по горизонтали виды 640 и 800 пикселей. После обратного преобразования координат результаты каждого прохода с подавлением немаксимумов объединяют методом взвешенного объединения рамок~\cite{wbf}. Рамки одного класса объединяются при мере перекрытия выше 0,55; координаты вычисляются по формуле
 \begin{equation}
@@ -93,27 +93,27 @@
 \end{equation}
 где $b_i$~--- рамка, $s_i$~--- её оценка уверенности.
 
-Сглаживание использует только текущий и предыдущий кадры, поэтому подходит для обработки видео в реальном времени. Оно сопоставляет предсказания того же класса с предыдущим кадром в порядке убывания меры перекрытия (порог 0,50). Для координат и уверенности используется экспоненциальное скользящее среднее~\cite{smoothing} по формуле
+Сглаживание использует только текущий и предыдущий кадры, поэтому подходит для обработки видео в реальном времени. Пример его работы показан на рис.~\ref{fig:ema-example}. Оно сопоставляет предсказания того же класса с предыдущим кадром в порядке убывания меры перекрытия (порог 0,50). Для координат и уверенности используется экспоненциальное скользящее среднее~\cite{smoothing} по формуле
 \begin{equation}
   \tilde z_t = 0{,}70 z_t + 0{,}30 \tilde z_{t-1}.
 \end{equation}
 Несопоставленные детекции не меняются. При пропуске индекса или смене видео история сбрасывается. Правило не создаёт новых детекций.
 
 \section{Эксперименты и покадровая оценка}
-На тестовой части (301 кадр, 331 рамка) рассчитана средняя точность при пороге перекрытия 0,50 и при усреднении по порогам от 0,50 до 0,95 с шагом 0,05. Точность ($P$) и полнота ($R$) усреднены по классам при пороге перекрытия 0,50 и уверенности не ниже 0,25. Порог отбора предсказаний до объединения рамок~--- 0,001.
+На тестовой части (301 кадр, 331 рамка) рассчитана средняя точность при пороге перекрытия 0,50 и при усреднении по порогам от 0,50 до 0,95 с шагом 0,05. Точность (с англ. Precision) и полнота (с англ. Recall) усреднены по классам при пороге перекрытия 0,50 и уверенности не ниже 0,25. Порог отбора предсказаний до объединения рамок~--- 0,001.
 
 Задержку измеряли на графическом ускорителе NVIDIA Tesla T4~\cite{t4} при обработке по одному кадру после прогрева. Время включает предобработку, синхронизированный вывод и постобработку, но не декодирование изображений, отрисовку и вычисление метрик. Частота обработки кадров обратна средней задержке.
 
-В табл.~\ref{tab:nms} и~\ref{tab:tta} обозначения $A_{50}$ и $A_{50:95}$ относятся к средней точности при пороге 0,50 и в диапазоне от 0,50 до 0,95 соответственно.
+В табл.~\ref{tab:nms} и~\ref{tab:tta} обозначения СТ$_{50}$ и СТ$_{50:95}$ относятся к средней точности при пороге 0,50 и в диапазоне от 0,50 до 0,95 соответственно. Столбцы «Точн.» и «Полн.» содержат точность и полноту, «мс/кадр»~--- задержку, «кадр/с»~--- частоту обработки.
 
 \begin{table}[htbp]
 \centering
 \caption{Одиночный вывод с подавлением немаксимумов}
 \label{tab:nms}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Модель & $A_{50}$ & $A_{50:95}$ & $P$ & $R$ & мс/кадр & кадр/с \\
+Модель & СТ$_{50}$ & СТ$_{50:95}$ & Точн. & Полн. & мс/кадр & кадр/с \\
 \midrule
 YOLOv8s & 0,713 & 0,669 & 0,742 & 0,769 & 9,28 & 107,75 \\
 YOLO11s & 0,665 & 0,638 & 0,675 & 0,717 & 11,28 & 88,64 \\
@@ -128,10 +128,10 @@ RT-DETR-L & 0,464 & 0,440 & 0,637 & 0,646 & 49,83 & 20,07 \\
 \centering
 \caption{Аугментация при выводе и взвешенное объединение рамок без временного сглаживания}
 \label{tab:tta}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Модель & $A_{50}$ & $A_{50:95}$ & $P$ & $R$ & мс/кадр & кадр/с \\
+Модель & СТ$_{50}$ & СТ$_{50:95}$ & Точн. & Полн. & мс/кадр & кадр/с \\
 \midrule
 YOLOv8s & 0,762 & 0,721 & 0,730 & 0,802 & 42,07 & 23,77 \\
 YOLO11s & 0,821 & 0,782 & 0,705 & 0,886 & 49,67 & 20,13 \\
@@ -162,7 +162,9 @@ RT-DETR-L & 0,505 & 0,454 & 0,619 & 0,609 & 223,56 & 4,47 \\
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-Модель & Режим & $\Delta A_{50}$ & $\Delta A_{50:95}$ & $\Delta R$ & $\Delta t$, мс \\
+Модель & Режим & \multicolumn{3}{c}{Изменение, п.\,п.} & $\Delta t$, \\
+\cmidrule(lr){3-5}
+ & & СТ$_{50}$ & СТ$_{50:95}$ & Полн. & мс \\
 \midrule
 YOLOv8s & Одиночный & $+$0,28 & $-$1,94 & $+$0,00 & $+$0,09 \\
 YOLOv8s & Объединение & $-$0,28 & $-$3,20 & $+$0,91 & $+$0,13 \\
@@ -197,8 +199,8 @@ RT-DETR-L & Объединение & $+$1,98 & $-$0,09 & $+$1,80 & $+$0,99 \\
 
 \bibitem{mvtec} Bergmann P., Fauser M., Sattlegger D., Steger C. MVTec AD~--- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection // Proc. IEEE/CVF Conf. on Computer Vision and Pattern Recognition (CVPR). 2019. P. 9592--9600.
 \bibitem{yolo} Redmon J., Divvala S., Girshick R., Farhadi A. You Only Look Once: Unified, Real-Time Object Detection // Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR). 2016. P. 779--788.
-\bibitem{yolov8} Ultralytics YOLOv8 // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/models/yolov8/} (дата обращения: 09.11.2026).
-\bibitem{yolo11} Ultralytics YOLO11 // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/models/yolo11/} (дата обращения: 09.11.2026).
+\bibitem{yolov8} Ultralytics YOLOv8 // Ultralytics Docs : [сайт]. --- 2023. --- URL: \url{https://docs.ultralytics.com/models/yolov8/} (дата обращения: 09.11.2026).
+\bibitem{yolo11} Ultralytics YOLO11 // Ultralytics Docs : [сайт]. --- 2024. --- URL: \url{https://docs.ultralytics.com/models/yolo11/} (дата обращения: 09.11.2026).
 \bibitem{detr} Carion N., Massa F., Synnaeve G. et al. End-to-End Object Detection with Transformers // Computer Vision~--- ECCV 2020. Cham : Springer, 2020. P. 213--229. DOI: \nolinkurl{10.1007/978-3-030-58452-8_13}.
 \bibitem{rtdetr} Zhao Y., Lv W., Xu S. et al. DETRs Beat YOLOs on Real-time Object Detection // Proc. IEEE/CVF Conf. on Computer Vision and Pattern Recognition (CVPR). 2024. P. 16965--16974.
 \bibitem{kiryakov2024} Кирвяков, В. О. Исследование возможности детектирования трещин и дорожных заплаток на асфальте / В. О. Кирвяков // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : Сборник статей научно-технологического семинара кафедры \textquotedbl{}Инженерной кибернетики\textquotedbl{}, Москва, 30–31 мая 2024 года. Выпуск 2. – Москва: Национальный исследовательский технологический университет \textquotedbl{}МИСИС\textquotedbl{}, 2024. – С. 65-70. – EDN OBGTBO.
@@ -208,14 +210,14 @@ RT-DETR-L & Объединение & $+$1,98 & $-$0,09 & $+$1,80 & $+$0,99 \\
 \bibitem{nms} Bodla N., Singh B., Chellappa R., Davis L. S. Soft-NMS~--- Improving Object Detection with One Line of Code // Proc. IEEE Int. Conf. on Computer Vision (ICCV). 2017. P. 5561--5569.
 \bibitem{tta} Shanmugam D., Blalock D., Balakrishnan G., Guttag J. Better Aggregation in Test-Time Augmentation // Proc. IEEE/CVF Int. Conf. on Computer Vision (ICCV). 2021. P. 1214--1223.
 \bibitem{wbf} Solovyev R., Wang W., Gabruseva T. Weighted boxes fusion: Ensembling boxes from different object detection models // Image and Vision Computing. 2021. Vol. 107. Art. 104117. DOI: \nolinkurl{10.1016/j.imavis.2021.104117}.
-\bibitem{smoothing} Single Exponential Smoothing // NIST/SEMATECH e-Handbook of Statistical Methods : [сайт]. --- URL: \url{https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc431.htm} (дата обращения: 14.11.2026).
-\bibitem{t4} NVIDIA T4 Tensor Core GPU // NVIDIA : [сайт]. --- URL: \url{https://www.nvidia.com/en-us/data-center/tesla-t4/} (дата обращения: 14.11.2026).
+\bibitem{smoothing} Single Exponential Smoothing // NIST/SEMATECH e-Handbook of Statistical Methods : [сайт]. --- 2012. --- URL: \url{https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc431.htm} (дата обращения: 14.11.2026).
+\bibitem{t4} NVIDIA T4 Tensor Core GPU // NVIDIA : [сайт]. --- 2018. --- URL: \url{https://www.nvidia.com/en-us/data-center/tesla-t4/} (дата обращения: 14.11.2026).
 \bibitem{pytorch} Paszke, A. PyTorch: An Imperative Style, High-Performance Deep Learning Library / A. Paszke, S. Gross, F. Massa [et al.] // Advances in Neural Information Processing Systems. --- 2019. --- Vol. 32. --- P. 8024--8035.
-\bibitem{cuda} CUDA Programming Guide // NVIDIA : [сайт]. --- URL: \url{https://docs.nvidia.com/cuda/cuda-programming-guide/} (дата обращения: 14.11.2026).
-\bibitem{ultralytics} Ultralytics, версия 8.3.181 // GitHub : [сайт]. --- URL: \url{https://github.com/ultralytics/ultralytics/tree/v8.3.181} (дата обращения: 14.11.2026).
-\bibitem{dataset} Нгуен Куок Во. Размеченные кадры изделий с дефектной и неповреждённой упаковкой : набор данных, версия 1 // GitHub Releases : [сайт]. --- URL: \url{https://github.com/Quocvo17/cv-defect-paper/releases/download/dataset-v1/defect-frames-dataset-v1.zip} (дата обращения: 14.11.2026).
-\bibitem{repository} Нгуен Куок Во. cv-defect-paper : материалы эксперимента // GitHub : [сайт]. --- URL: \url{https://github.com/Quocvo17/cv-defect-paper} (дата обращения: 14.11.2026).
-\bibitem{rawvideos} Нгуен Куок Во. Исходные видеозаписи изделий с дефектной и неповреждённой упаковкой // Google Drive : [сайт]. --- URL: \url{https://drive.google.com/drive/folders/1BKVkWBCYux-qneHIGMmxai3m230d-YRr} (дата обращения: 14.11.2026).
+\bibitem{cuda} CUDA Programming Guide // NVIDIA : [сайт]. --- 2024. --- URL: \url{https://docs.nvidia.com/cuda/cuda-programming-guide/} (дата обращения: 14.11.2026).
+\bibitem{ultralytics} Ultralytics, версия 8.3.181 // GitHub : [сайт]. --- 2025. --- URL: \url{https://github.com/ultralytics/ultralytics/tree/v8.3.181} (дата обращения: 14.11.2026).
+\bibitem{dataset} Нгуен Куок Во. Размеченные кадры изделий с дефектной и неповреждённой упаковкой : набор данных, версия 1 // GitHub Releases : [сайт]. --- 2026. --- URL: \url{https://github.com/Quocvo17/cv-defect-paper/releases/download/dataset-v1/defect-frames-dataset-v1.zip} (дата обращения: 14.11.2026).
+\bibitem{repository} Нгуен Куок Во. cv-defect-paper : материалы эксперимента // GitHub : [сайт]. --- 2026. --- URL: \url{https://github.com/Quocvo17/cv-defect-paper} (дата обращения: 14.11.2026).
+\bibitem{rawvideos} Нгуен Куок Во. Исходные видеозаписи изделий с дефектной и неповреждённой упаковкой // Google Drive : [сайт]. --- 2026. --- URL: \url{https://drive.google.com/drive/folders/1BKVkWBCYux-qneHIGMmxai3m230d-YRr} (дата обращения: 14.11.2026).
 \end{thebibliography}
 
 \end{document}
